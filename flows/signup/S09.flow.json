@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "가입 데모 · 앱 종료 후 재진입",
+  "fixture": "signup",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "회원가입",
+      "action": "input",
+      "target": "이메일",
+      "value": "new@example.com",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "input",
+      "target": "비밀번호",
+      "value": "Qa9+TestQa9+",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "tap",
+      "target": "화면 재시작",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "assert",
+      "target": "저장된 이메일을 복원했어요",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "assert",
+      "target": "new@example.com",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "assert",
+      "target": "비밀번호와 인증번호가 비어 있어요",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

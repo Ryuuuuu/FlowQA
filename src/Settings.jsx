@@ -230,8 +230,8 @@ export function Settings({ value, close, save }) {
             <Field label="모델 이름" {...bind('model')} />
             <Field label="API Key (선택)" type="password" autoComplete="off" {...bind('key')} />
             <Alert>
-              추출을 누르면 입력한 자료가 지정한 모델 서버로 전달됩니다. 이 설정은 새로고침하면 초기화됩니다.
-              API 명세는 항상 로컬에서 분석합니다.
+              추출 또는 시나리오 설계를 누르면 입력 자료가 지정한 모델 서버로 전달됩니다. 이 설정은
+              새로고침하면 초기화됩니다. API 명세는 항상 로컬에서 분석합니다.
             </Alert>
           </>
         ) : (

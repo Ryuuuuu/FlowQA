@@ -29,6 +29,16 @@ npm run replay -- samples/MonoQA.json --driver ios --app-id com.example.MonoQA -
 - 주문 샘플은 Android 앱과 PC 데모에서만 동작합니다. MonoQA 샘플은 Android와 iOS의 별도 예제입니다. Appium은 자동화 서버이고 FlowQA CLI가 이 JSON을 읽어 WebDriver 명령을 보냅니다. [Appium JavaScript 실행 방식](https://appium.io/docs/en/latest/quickstart/test-js/)도 참고할 수 있습니다.
 - API 검사는 `--driver api --base https://test.example.com`으로 요청할 서버를 지정하세요. Bearer 토큰은 필요할 때만 `FLOWQA_API_TOKEN` 환경 변수로 제공합니다. 명세와 경로를 검토하고 실데이터가 변경되지 않는 환경에서 실행하세요.
 
+## 설계안에서 하나만 선택하기
+
+`.design.json`은 여러 시나리오와 준비 조건이 담긴 문서입니다. 먼저 대상 앱의 테스트 계정, 화면 이름, 가상 인증번호를 맞추고 [설계안 사용법](DESIGN.md)을 확인하세요. 다음 명령으로 실기기를 조작하지 않고 형식을 검사할 수 있습니다.
+
+```sh
+npm run replay -- flows/signup/signup.design.json --case S07 --driver android --app-id com.example.test --dry-run
+```
+
+`--dry-run`을 빼면 지정한 앱에서 조작을 시작합니다. `--case` 없이 설계안 전체를 자동 실행하지 않습니다. PC의 기본 연습 앱을 실행할 때는 `npm run replay -- flows/signup/S07.flow.json`을 사용하세요.
+
 ## 입력값 분리
 
 아래처럼 JSON의 값 자리에 `{{INPUT_01}}`을 적습니다. 변수는 `--vars`에 지정한 JSON에서만 읽으며, 누락 시 실행 전 중단합니다. 이름은 대문자, 숫자 또는 밑줄로 구성하며 첫 글자는 영문 대문자로 씁니다.
@@ -58,7 +68,7 @@ npm run replay -- coupon.flow.json --vars inputs.local.json --dry-run
 npm run replay -- coupon.flow.json --vars inputs.local.json
 ```
 
-자동 저장한 재현 파일은 사용자 입력값을 변수로 바꿉니다. 공개 예제와 일치하는 주문 데이터는 그대로 남깁니다. API 요청 본문과 쿼리가 있는 경로는 각각 `BODY_단계번호`, `PATH_단계번호`에 문자열로 제공합니다. JSON 본문은 JSON으로 직렬화한 문자열로 넣으세요. 제목, 화면 문구, API 경로나 스키마 자체가 민감한 경우 공유 전에 직접 검토하세요. 편집기에서 직접 내보낸 일반 동선 JSON 및 CLI에 전달한 원본 파일에 평문으로 쓴 값은 그대로 남습니다.
+자동 저장한 재현 파일은 사용자 입력값을 변수로 바꿉니다. 공개 예제와 일치하는 주문 및 가입 데모 데이터는 그대로 남깁니다. API 요청 본문과 쿼리가 있는 경로는 각각 `BODY_단계번호`, `PATH_단계번호`에 문자열로 제공합니다. JSON 본문은 JSON으로 직렬화한 문자열로 넣으세요. 제목, 화면 문구, API 경로나 스키마 자체가 민감한 경우 공유 전에 직접 검토하세요. 편집기에서 직접 내보낸 일반 동선 JSON 및 CLI에 전달한 원본 파일에 평문으로 쓴 값은 그대로 남습니다.
 
 ## 결과
 

@@ -48,6 +48,8 @@ import {
 import { Board, Editor } from './Board'
 import { Settings, Device, Help } from './Settings'
 import { History, Report } from './Report'
+import { Designer } from './Designer'
+import { shortRequest } from '../lib/signup.mjs'
 import nativeSample from '../samples/MonoQA.json'
 import './style.css'
 
@@ -60,7 +62,7 @@ function load() {
   return { projects: [createDemo()], config: defaults }
 }
 const sourceIcons = { text: MessageSquareText, doc: FileText, api: Braces, figma: FigmaMark }
-function Source({ p, update, ai, onExtract, busy, setBusy, example, setErr, error }) {
+function Source({ p, update, ai, onExtract, onDesign, busy, setBusy, example, setErr, error }) {
   const file = useRef(),
     [link, setLink] = useState('')
   const text = p.sources[p.kind] || ''
@@ -184,7 +186,7 @@ function Source({ p, update, ai, onExtract, busy, setBusy, example, setErr, erro
           }}
           placeholder={
             {
-              text: '테스트할 기능과 기대 결과를 입력하세요. 예) ‘로그인’을 누르면 ‘내 정보’가 표시된다.',
+              text: '예) 회원가입 기능을 테스트해줘 · 정상과 예외를 함께 보려면 시나리오 설계를 누르세요.',
               doc: '기획서를 선택하거나 텍스트를 여기에 붙여 넣으세요.',
               figma: 'Figma 데스크톱 MCP에서 가져오거나, XML 또는 JSON 응답을 붙여 넣으세요.',
               api: 'OpenAPI JSON 또는 YAML 명세를 붙여 넣으세요.',
@@ -197,14 +199,20 @@ function Source({ p, update, ai, onExtract, busy, setBusy, example, setErr, erro
               {tall ? '접기' : '펼치기'}
             </button>
           )}
+          {p.kind !== 'api' && (
+            <button className="btn designBtn" disabled={!!busy || !text.trim()} onClick={onDesign}>
+              {busy === 'design' ? <LoaderCircle className="spin" /> : <Workflow />}
+              {busy === 'design' ? '설계 중' : ai ? 'AI 시나리오 설계' : '시나리오 설계'}
+            </button>
+          )}
           <button
             className="btn extract"
             onClick={onExtract}
             disabled={!!busy || !text.trim()}
             title="Ctrl + Enter"
           >
-            {busy ? <LoaderCircle className="spin" /> : <Sparkles />}
-            {busy ? (busy === 'analyze' ? '분석 중' : '읽는 중') : ai ? 'AI 동선 추출' : '동선 추출'}
+            {busy === 'analyze' ? <LoaderCircle className="spin" /> : <Sparkles />}
+            {busy === 'analyze' ? '분석 중' : ai ? 'AI 동선 추출' : '동선 추출'}
           </button>
         </div>
       </div>
@@ -277,8 +285,44 @@ function App() {
   const runs = status.active
     ? [status.active, ...status.history.filter((r) => r.id !== status.active.id)]
     : status.history
+  const latestSuite = p.suite || projects.find((q) => q.suite)?.suite
+  async function design() {
+    if (busy) return
+    setBusy('design')
+    setErr('')
+    try {
+      const suite = await api('design', {
+        kind: p.kind,
+        source: p.sources[p.kind],
+        ai: ai.mode === 'ai' ? ai : undefined,
+      })
+      update({ suite })
+      open({ key: 'designSuite', suite })
+    } catch (e) {
+      setErr(e.message)
+    } finally {
+      setBusy('')
+    }
+  }
+  function chooseCase(c, demo) {
+    if (demo) configure({ ...config, type: 'demo' })
+    const notes = demo
+      ? ['PC 회원가입 데모 · 연습용 규칙과 예제 값만 사용합니다.']
+      : ['실행 전 대상 앱의 화면 문구와 테스트 데이터를 확인하세요.', c.setup, ...c.manual]
+    addProject({
+      ...createDemo(),
+      example: false,
+      name: demo?.name || c.name,
+      fixture: demo?.fixture,
+      steps: demo?.steps || c.steps,
+      notes,
+      sources: { text: demo ? demo.name : [c.name, c.setup, c.expected, ...c.manual].join('\n') },
+      review: demo ? undefined : [c.setup, c.expected, ...c.manual],
+    })
+  }
   async function extract() {
     if (busy) return
+    if (['text', 'doc'].includes(p.kind) && shortRequest(p.sources[p.kind] || '')) return design()
     setBusy('analyze')
     setErr('')
     try {
@@ -303,6 +347,8 @@ function App() {
         example: demo,
         server: v.server,
         stepSource: p.kind,
+        fixture: undefined,
+        review: undefined,
       })
       if (p.kind === 'api' && source === examples.api)
         configure({ ...config, base: defaults.base, token: '' })
@@ -397,6 +443,12 @@ function App() {
     if (!file) return
     try {
       const v = JSON.parse(await file.text())
+      if (v.format === 'flowqa.design.v1') {
+        const suite = await api('design/import', v)
+        update({ suite })
+        open({ key: 'designSuite', suite })
+        return
+      }
       if (
         !Array.isArray(v.steps) ||
         v.steps.length > 100 ||
@@ -415,13 +467,13 @@ function App() {
         ...createDemo(),
         steps: v.steps,
         name,
-        fixture: v.fixture === 'orders' ? 'orders' : undefined,
+        fixture: ['orders', 'signup'].includes(v.fixture) ? v.fixture : undefined,
         kind: v.steps[0]?.action === 'api' ? 'api' : 'text',
         sources: { text: typeof v.source === 'string' ? v.source : '' },
         example: false,
       })
     } catch {
-      setErr('FlowQA에서 내보낸 동선 JSON을 선택해 주세요.')
+      setErr('FlowQA에서 내보낸 동선 또는 설계안 JSON을 선택해 주세요.')
       close()
     }
   }
@@ -514,6 +566,7 @@ function App() {
                 update,
                 ai: ai.mode === 'ai' && p.kind !== 'api',
                 onExtract: extract,
+                onDesign: design,
                 busy,
                 setBusy,
                 example,
@@ -521,6 +574,14 @@ function App() {
                 error,
               }}
             />
+            {latestSuite && (
+              <div className="suiteLink">
+                <button className="textBtn" onClick={() => open({ key: 'designSuite', suite: latestSuite })}>
+                  <Workflow />
+                  저장된 설계안 · {latestSuite.name} {latestSuite.cases.length}개
+                </button>
+              </div>
+            )}
             {saveError && (
               <Alert>저장 공간이 부족합니다. 동선을 JSON으로 내보낸 후 이전 프로젝트를 정리하세요.</Alert>
             )}
@@ -579,6 +640,7 @@ function App() {
           </>
         )}
       </main>
+      {modal?.key === 'designSuite' && <Designer suite={modal.suite} close={close} choose={chooseCase} />}
       {modal?.key === 'orders' && (
         <Modal
           title="주문 테스트"
@@ -815,7 +877,11 @@ function App() {
               <button className="btn" onClick={close}>
                 취소
               </button>
-              <button className="btn primary" disabled={!!busy} onClick={launch}>
+              <button
+                className="btn primary"
+                disabled={!!busy || (!!p.review && type === 'demo')}
+                onClick={launch}
+              >
                 <Play />
                 실행
               </button>
@@ -828,21 +894,36 @@ function App() {
               {apiMode
                 ? config.base
                 : type === 'demo'
-                  ? p.fixture === 'orders'
-                    ? '주문 연습 앱'
-                    : '내장 쇼핑 앱'
+                  ? p.fixture === 'signup'
+                    ? '회원가입 연습 앱'
+                    : p.fixture === 'orders'
+                      ? '주문 연습 앱'
+                      : p.review
+                        ? '대상 앱 선택 필요'
+                        : '내장 쇼핑 앱'
                   : config.appId || config.serial || '설정 확인'}
             </strong>
             <p>
               {apiMode
                 ? '지정한 서버에서 실제 HTTP 요청을 보냅니다. 테스트용 서버인지 확인하세요.'
                 : type === 'demo'
-                  ? p.fixture === 'orders'
-                    ? '이 PC의 주문 연습 앱에서 실행합니다. 입력값은 외부에 전송되지 않습니다.'
-                    : '데모 쇼핑 앱에서만 실행합니다. 다른 앱은 기기 관리에서 연결하세요.'
+                  ? p.fixture === 'signup'
+                    ? '이 PC에서 가상 계정과 모의 장애를 사용합니다. 실제 계정은 생성되지 않습니다.'
+                    : p.fixture === 'orders'
+                      ? '이 PC의 주문 연습 앱에서 실행합니다. 입력값은 외부에 전송되지 않습니다.'
+                      : p.review
+                        ? '기본 데모는 예제 데이터만 사용합니다.'
+                        : '데모 쇼핑 앱에서만 실행합니다. 다른 앱은 기기 관리에서 연결하세요.'
                   : '실제 기기에서 아래 동작을 수행합니다. 테스트 계정과 시작 화면을 확인하세요. ' +
                     (config.capture ? '각 단계의 화면을 이 PC에 저장합니다.' : '화면 캡처는 꺼져 있습니다.')}
             </p>
+            {p.review && (
+              <Alert>
+                {type === 'demo'
+                  ? '앱 동선 초안입니다. 기기 관리에서 대상 앱을 선택하거나 설계안에서 기본 데모를 열어 주세요.'
+                  : p.review.join(' ')}
+              </Alert>
+            )}
             {apiMode && p.server && <p>명세에 기재된 서버 · {p.server}</p>}
             {p.dirty && (
               <Alert>변경 전 동선을 실행합니다. 원문 변경을 반영하려면 취소 후 다시 추출하세요.</Alert>

@@ -4,6 +4,7 @@ import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { spawn } from 'node:child_process'
 import { parsePlan } from './lib/plan.mjs'
+import { design, suiteSchema } from './lib/designer.mjs'
 import { aiPlan, readDocument, figmaMetadata, endpointURL } from './lib/imports.mjs'
 import { androidDevices, androidDriver, appiumDriver, webdriver } from './lib/native.mjs'
 import { validate, newRun, execute } from './lib/runner.mjs'
@@ -146,6 +147,12 @@ export async function start({
       if (path === '/api/file')
         return json({ source: await readDocument(decodeURIComponent(req.headers['x-name'] || ''), raw) })
       const body = JSON.parse(raw.toString() || '{}')
+      if (path === '/api/design') return json(await design(body))
+      if (path === '/api/design/import') {
+        const result = suiteSchema.safeParse(body)
+        if (!result.success) throw Error('시나리오 설계 파일 형식을 확인해 주세요.')
+        return json(result.data)
+      }
       if (path === '/api/extract')
         return json(
           body.ai && body.kind !== 'api'

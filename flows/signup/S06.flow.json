@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "name": "가입 데모 · 인증번호 만료",
+  "fixture": "signup",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "회원가입",
+      "action": "input",
+      "target": "이메일",
+      "value": "new@example.com",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "input",
+      "target": "비밀번호",
+      "value": "Qa9+TestQa9+",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "tap",
+      "target": "필수 약관 동의",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "tap",
+      "target": "인증번호 요청",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "input",
+      "target": "인증번호",
+      "value": "123456",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "tap",
+      "target": "시간 경과",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "tap",
+      "target": "가입하기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "assert",
+      "target": "인증번호가 만료됐습니다",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "absent",
+      "target": "가입 완료",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "회원가입",
+      "action": "assert",
+      "target": "인증번호 요청",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

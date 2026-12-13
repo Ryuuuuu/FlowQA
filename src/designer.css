@@ -1,0 +1,190 @@
+.suiteLink {
+  margin: -8px 0 16px;
+  padding-left: 5px;
+}
+.suiteLink .textBtn {
+  color: #365dfa;
+  white-space: normal;
+  text-align: left;
+}
+.caseGrid {
+  display: grid;
+  grid-template-columns: minmax(245px, 34%) 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.caseList,
+.caseInfo {
+  max-height: min(63vh, 630px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.caseList {
+  display: grid;
+  gap: 4px;
+  padding-right: 4px;
+}
+.caseList button {
+  transition: none;
+  padding: 13px 10px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  gap: 10px;
+  color: #48556d;
+  white-space: normal;
+  font-weight: 610;
+  font-size: 14px;
+}
+.caseList span {
+  flex: 1;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.caseList button:hover {
+  background: #f6f8fb;
+}
+.caseList button[aria-pressed='true'] {
+  background: #edf2ff;
+  border-color: #dce5ff;
+  color: #3057ef;
+}
+.caseList small {
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: #78859e;
+}
+.caseList b {
+  font-size: 11px;
+  border-radius: 5px;
+  padding: 3px 6px;
+  color: #5c6780;
+  background: #edf0f7;
+}
+.caseList b.P0 {
+  background: #ffebe5;
+  color: #ba4933;
+}
+.caseInfo {
+  padding: 3px 16px 4px 1px;
+  overflow-wrap: anywhere;
+}
+.caseType {
+  font-weight: 650;
+  color: #365dfa;
+  font-size: 13px;
+}
+.caseInfo h3 {
+  margin: 8px 0 15px;
+  font-size: 21px;
+}
+.caseInfo h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 4px;
+  font-size: 14px;
+}
+.caseInfo p,
+.caseInfo li {
+  font-size: 14px;
+  color: #4f5c72;
+  line-height: 1.52;
+}
+.caseEvidence {
+  background: #f3f6fc;
+  padding: 11px 14px;
+  line-height: 1.55;
+  border-radius: 9px;
+  color: #4f6386;
+  font-size: 13px;
+  margin: 15px 0;
+}
+.caseInfo ol {
+  padding: 0 0 0 24px;
+  margin: 3px 0 8px;
+}
+.caseInfo li {
+  padding: 4px;
+  border-bottom: 1px solid #f0f2f7;
+}
+.caseInfo li::marker {
+  color: #97a3b8;
+  font-size: 12px;
+}
+.caseInfo li span {
+  display: inline-block;
+  font-size: 13px;
+  width: 85px;
+  color: #667189;
+}
+.caseInfo p.caseNote {
+  font-size: 13px;
+  color: #68758b;
+  padding: 9px 0 0;
+}
+.inputbuttons {
+  flex-shrink: 0;
+}
+.inputbuttons .designBtn {
+  height: 41px;
+  color: #335bfa;
+}
+@media (max-width: 850px) {
+  .caseGrid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .caseList {
+    max-height: 24vh;
+  }
+  .caseInfo {
+    max-height: none;
+  }
+  .inputbuttons {
+    flex-shrink: 1;
+  }
+  .inputarea {
+    flex-wrap: wrap;
+  }
+  .inputbuttons {
+    margin-left: auto;
+  }
+}
+@media (max-width: 630px) {
+  .source .sourcetop .textBtn {
+    position: static;
+    margin: 8px 0 0 auto;
+  }
+  .source .sourcetop {
+    height: auto;
+    flex-direction: column;
+    padding-bottom: 6px;
+  }
+  .source .tabs {
+    height: 45px;
+  }
+  .source .inputbuttons {
+    max-width: 100%;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .source .inputbuttons .designBtn {
+    height: 36px;
+  }
+  dialog:has(.caseGrid) footer {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px;
+  }
+  dialog:has(.caseGrid) footer .btn {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .inputbuttons .btn {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}

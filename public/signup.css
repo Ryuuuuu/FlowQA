@@ -1,0 +1,103 @@
+@font-face {
+  font-family: Pretendard;
+  src: url('/pretendard.woff2');
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    500 14px Pretendard,
+    sans-serif;
+  background: #f7f9fc;
+  margin: 0;
+  color: #1b2744;
+}
+main {
+  max-width: 410px;
+  background: white;
+  padding: 22px;
+  margin: auto;
+  min-height: 100vh;
+}
+header,
+.row,
+.terms,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  font-size: 16px;
+  font-weight: 760;
+}
+small {
+  font-size: 12px;
+  color: #65718c;
+  margin-left: auto;
+}
+h1 {
+  margin: 22px 0 18px;
+  font-size: 24px;
+}
+label {
+  display: block;
+  margin: 15px 0 7px;
+}
+input,
+button {
+  font: inherit;
+  border: 1px solid #d9dfef;
+  padding: 11px;
+  border-radius: 10px;
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+}
+input[type='checkbox'] {
+  accent-color: #365dfa;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+button {
+  background: #f0f4ff;
+  color: #3255d7;
+  width: auto;
+  white-space: nowrap;
+  border: none;
+  font-weight: 660;
+  cursor: pointer;
+}
+#submit {
+  margin-top: 18px;
+  background: #365dfa;
+  color: white;
+  width: 100%;
+  font-size: 16px;
+  height: 46px;
+}
+section {
+  margin: 14px 0;
+  color: #40517a;
+  line-height: 1.45;
+  min-height: 43px;
+}
+p {
+  margin: 3px 0;
+}
+#count {
+  color: #078264;
+  font-weight: 700;
+}
+footer {
+  border-top: 1px solid #e7ebf4;
+  padding-top: 14px;
+}
+footer button {
+  font-size: 12px;
+  background: #f2f4f8;
+  color: #42506a;
+  flex: 1;
+}

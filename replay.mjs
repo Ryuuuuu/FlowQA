@@ -3,12 +3,13 @@ import { readFile, writeFile, stat, mkdir, readdir } from 'node:fs/promises'
 import { join, resolve, basename, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { start } from './server.mjs'
-import { readFlow, resolveInputs, variableNames, fingerprint } from './lib/replay.mjs'
+import { readFlow, resolveInputs, variableNames, fingerprint, snapshot } from './lib/replay.mjs'
+import { suiteSchema } from './lib/designer.mjs'
 import { validate, newRun, execute } from './lib/runner.mjs'
 import { androidDevices } from './lib/native.mjs'
 
 const usage =
-  'npm run replay -- <file.json | folder> [--driver demo|adb|android|ios|api] [--app-id ID] [--url http://127.0.0.1:4723] [--serial SERIAL] [--udid UDID] [--device NAME] [--platform-version VERSION] [--activity ACTIVITY] [--base URL] [--vars inputs.local.json] [--timeout SEC] [--out DIR] [--capture] [--dry-run]'
+  'npm run replay -- <file.json | folder> [--case S01] [--driver demo|adb|android|ios|api] [--app-id ID] [--url http://127.0.0.1:4723] [--serial SERIAL] [--udid UDID] [--device NAME] [--platform-version VERSION] [--activity ACTIVITY] [--base URL] [--vars inputs.local.json] [--timeout SEC] [--out DIR] [--capture] [--dry-run]'
 const escape = (s) =>
   String(s ?? '')
     .replaceAll('&', '&amp;')
@@ -60,6 +61,7 @@ async function main() {
   const flags = Object.fromEntries(
     [
       'driver',
+      'case',
       'app-id',
       'url',
       'serial',
@@ -87,6 +89,7 @@ async function main() {
     return
   }
   if (!positionals.length) throw Error(usage)
+  if (v.case && positionals.length !== 1) throw Error('--case에는 설계안 파일 하나만 지정하세요.')
   const vars = v.vars ? await json(v.vars) : {}
   if (!vars || typeof vars !== 'object' || Array.isArray(vars))
     throw Error('변수 파일은 JSON 객체여야 합니다.')
@@ -101,7 +104,21 @@ async function main() {
       : [path]
     if (!files.length) throw Error('폴더에 .flow.json 파일이 없습니다.')
     for (const file of files) {
-      const flow = readFlow(await json(file))
+      const raw = await json(file)
+      let selected
+      if (raw?.format === 'flowqa.design.v1') {
+        const suite = suiteSchema.safeParse(raw)
+        if (!suite.success) throw Error('설계안 형식이 올바르지 않습니다.')
+        selected = suite.data.cases.find((c) => c.id === v.case)
+        if (!selected) throw Error('설계안에서 실행할 사례 하나를 지정하세요. 예) --case S01')
+        if (!['adb', 'android', 'ios'].includes(type))
+          throw Error(
+            '설계안은 검토 후 --driver adb, android 또는 ios로 실행하세요. PC 데모는 flows/signup을 사용하세요.',
+          )
+        console.warn(selected.id, selected.name, '· 준비 조건', selected.setup)
+        for (const note of selected.manual) console.warn('별도 확인 ·', note)
+      } else if (v.case) throw Error('--case는 설계안 파일 하나에만 사용하세요.')
+      const flow = readFlow(selected ? { version: 1, name: selected.name, steps: selected.steps } : raw)
       const config = {
         type,
         fixture: flow.fixture,
@@ -123,7 +140,7 @@ async function main() {
         throw Error('대상 앱의 --app-id 를 지정하세요.')
       const inputs = resolveInputs(flow, vars)
       const steps = validate({ config, steps: inputs.steps })
-      tasks.push({ file, config, flow, steps })
+      tasks.push({ file, config, flow, steps, selected })
     }
   }
   if (v['dry-run']) {
@@ -150,16 +167,22 @@ async function main() {
         folder: join(root, '.demo'),
         staticRoot: join(dirname(fileURLToPath(import.meta.url)), 'public'),
       })
-    for (const { file, config, flow, steps } of tasks) {
-      const run = newRun({ name: flow.name, config }, flow.steps)
+    for (const { file, config, flow, steps, selected } of tasks) {
+      const saved = selected ? snapshot(flow.name, flow.steps, config) : flow
+      const run = newRun({ name: saved.name, config }, saved.steps)
+      if (selected) {
+        run.caseId = selected.id
+        run.manualChecks = selected.manual.length
+      }
       const dir = join(root, run.id)
       await mkdir(dir)
-      await writeFile(join(dir, 'replay.flow.json'), JSON.stringify(flow, null, 2) + '\n')
-      run.sha256 = fingerprint(flow)
+      await writeFile(join(dir, 'replay.flow.json'), JSON.stringify(saved, null, 2) + '\n')
+      run.sha256 = fingerprint(saved)
       const privateValues = variableNames(flow)
         .map((k) => vars[k])
         .filter(Boolean)
       if (config.token) privateValues.push(config.token)
+      if (selected) privateValues.push(...steps.filter((s) => s.action === 'input').map((s) => s.value))
       const redact = (s) => privateValues.reduce((t, x) => t.replaceAll(x, '***'), s)
       await execute(run, steps, config, {
         origin: service?.origin,
@@ -181,6 +204,8 @@ async function main() {
         dir,
       )
       if (!run.verified) console.warn('동작만 확인했습니다. 기대 결과 검증 단계가 없습니다.')
+      if (run.manualChecks)
+        console.warn('화면 단계만 실행했습니다. 별도 확인 필요 · ' + run.manualChecks + '건')
       if (run.status !== 'pass') {
         if (run.error) console.error(run.error)
         run.steps.forEach((s, i) => {

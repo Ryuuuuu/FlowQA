@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "로컬 네이티브 앱 QA 동선 편집기",
   "scripts": {
+    "design": "node design.mjs",
     "replay": "node replay.mjs",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "start": "node server.mjs",

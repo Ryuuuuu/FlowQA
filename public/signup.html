@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>회원가입 · FlowQA</title>
+    <link rel="stylesheet" href="/signup.css" />
+    <script defer src="/signup.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img width="23" height="23" src="/logo.svg" alt="" />FlowQA <small>로컬 연습 화면</small>
+      </header>
+      <h1>회원가입</h1>
+      <div id="form">
+        <label for="email">이메일</label>
+        <input id="email" type="text" placeholder="new@example.com" autocomplete="off" />
+        <label for="password">비밀번호</label>
+        <input id="password" type="password" placeholder="영문과 숫자 포함 8자 이상" autocomplete="off" />
+        <label class="terms" for="agreed"><input id="agreed" type="checkbox" />필수 약관 동의</label>
+        <label for="code">인증번호</label>
+        <div class="row">
+          <input id="code" inputmode="numeric" placeholder="테스트용 123456" autocomplete="off" /><button
+            id="issue"
+          >
+            인증번호 요청
+          </button>
+        </div>
+        <button id="submit">가입하기</button>
+      </div>
+      <section role="status">
+        <p id="status"></p>
+        <p id="hint"></p>
+        <p id="count"></p>
+      </section>
+      <footer>
+        <button id="expire">시간 경과</button><button id="network">연결 끊기</button
+        ><button id="reopen">화면 재시작</button>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,668 @@
+{
+  "format": "flowqa.design.v1",
+  "feature": "signup",
+  "name": "회원가입",
+  "cases": [
+    {
+      "kind": "success",
+      "name": "정상 회원가입",
+      "priority": "P0",
+      "setup": "미가입 테스트 이메일과 유효한 인증번호를 준비합니다.",
+      "expected": "가입 성공 화면으로 이동하고 계정이 한 건만 생성됩니다.",
+      "manual": [
+        "서버에서 생성된 계정 수를 확인합니다."
+      ],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "new@example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "Qa9+TestQa9+",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "필수 약관 동의",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S01",
+      "origin": "local"
+    },
+    {
+      "kind": "email",
+      "name": "이메일 형식 오류",
+      "priority": "P1",
+      "setup": "다른 입력은 정상으로 유지하고 @ 기호가 없는 이메일을 넣습니다.",
+      "expected": "이메일 형식 오류를 안내하고 가입을 차단합니다.",
+      "manual": [],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "invalid.example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "Qa9+TestQa9+",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "필수 약관 동의",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "이메일 형식을 확인해 주세요",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "absent",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S02",
+      "origin": "local"
+    },
+    {
+      "kind": "duplicate",
+      "name": "중복 회원가입",
+      "priority": "P0",
+      "setup": "used@example.com을 테스트 서버에 미리 가입시킵니다.",
+      "expected": "이미 등록된 주소로 두 번째 계정이 만들어지지 않습니다. 안내 문구는 서비스 정책과 대조합니다.",
+      "manual": [
+        "기존 계정과 데이터가 변경되지 않았는지 확인합니다."
+      ],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "used@example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "Qa9+TestQa9+",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "필수 약관 동의",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "이미 가입된 이메일입니다",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "absent",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S03",
+      "origin": "local"
+    },
+    {
+      "kind": "password",
+      "name": "비밀번호 정책 위반",
+      "priority": "P1",
+      "setup": "정책을 확인하고 길이 또는 문자 조합이 부족한 값을 넣습니다.",
+      "expected": "규칙을 위반한 값은 거절하고 필요한 조건을 안내합니다.",
+      "manual": [],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "new@example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "abc",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "필수 약관 동의",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "비밀번호 정책을 확인해 주세요",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "absent",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S04",
+      "origin": "local"
+    },
+    {
+      "kind": "terms",
+      "name": "필수 약관 미동의",
+      "priority": "P0",
+      "setup": "필수 항목을 선택하지 않은 상태에서 가입을 시도합니다.",
+      "expected": "미동의 상태에서는 가입이 차단되고 필수 항목을 찾을 수 있습니다.",
+      "manual": [],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "new@example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "Qa9+TestQa9+",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "필수 약관에 동의해 주세요",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "absent",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S05",
+      "origin": "local"
+    },
+    {
+      "kind": "expired",
+      "name": "인증번호 만료",
+      "priority": "P1",
+      "setup": "테스트 서버 시계를 발급 후 유효 시간이 지난 시점으로 옮기거나 만료된 코드를 준비합니다.",
+      "expected": "만료된 코드가 거절되고 새 코드를 요청할 수 있습니다.",
+      "manual": [],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "new@example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "Qa9+TestQa9+",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "필수 약관 동의",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "인증번호가 만료됐습니다",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "absent",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S06",
+      "origin": "local"
+    },
+    {
+      "kind": "network",
+      "name": "네트워크 오류",
+      "priority": "P1",
+      "setup": "인증 후 가입 요청만 실패하도록 테스트 서버에 연결 오류를 설정합니다. 복구 후 같은 입력으로 재시도합니다.",
+      "expected": "오류 안내 후 입력을 유지합니다. 복구해서 재시도하면 한 번만 가입됩니다.",
+      "manual": [
+        "연결을 복구하고 가입을 재시도해 생성 기록 한 건을 확인합니다."
+      ],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "new@example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "Qa9+TestQa9+",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "필수 약관 동의",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "연결을 확인하고 다시 시도해 주세요",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "absent",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "new@example.com",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S07",
+      "origin": "local"
+    },
+    {
+      "kind": "double",
+      "name": "중복 버튼 클릭",
+      "priority": "P0",
+      "setup": "가입 응답을 늦추고 첫 응답 전에 가입 버튼을 연속 두 번 탭합니다.",
+      "expected": "가입 결과와 서버의 생성 기록이 각각 한 건입니다.",
+      "manual": [
+        "첫 응답 전 두 탭이 전달됐는지와 서버의 실제 반영 건수를 확인합니다."
+      ],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "new@example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "Qa9+TestQa9+",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "필수 약관 동의",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S08",
+      "origin": "local"
+    },
+    {
+      "kind": "restart",
+      "name": "앱 종료 후 재진입",
+      "priority": "P1",
+      "setup": "이메일과 비밀번호 입력 중 앱을 종료합니다. 재실행 후 가입 화면으로 돌아온 상태에서 검증을 시작합니다.",
+      "expected": "재진입 시 비밀번호와 인증번호는 비어 있고, 일반 입력의 복원 여부는 정책과 일치합니다.",
+      "manual": [
+        "종료 전후의 일반 입력을 대조하고 비밀번호와 인증번호가 비었는지 직접 확인합니다."
+      ],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "회원가입",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "비밀번호",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "absent",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S09",
+      "origin": "local"
+    },
+    {
+      "kind": "platform",
+      "name": "Android와 iOS 간 동작 차이",
+      "priority": "P1",
+      "setup": "같은 버전의 두 기기에서 각각 실행합니다. 독립적인 미가입 계정을 준비하고 키보드와 뒤로 가기 동작도 비교합니다.",
+      "expected": "키보드에 가려지는 버튼이 없고 두 OS의 검증 규칙과 최종 계정 상태가 일치합니다.",
+      "manual": [
+        "Android에서 시스템 뒤로 가기로 키보드를 닫고 입력 보존과 가입 버튼 노출을 기록합니다.",
+        "iOS에서 키보드 완료 및 화면 뒤로 가기를 확인하고 Android와 결과를 비교합니다."
+      ],
+      "evidence": "",
+      "steps": [
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "이메일",
+          "value": "new@example.com",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "비밀번호",
+          "value": "Qa9+TestQa9+",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "필수 약관 동의",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "인증번호 요청",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "input",
+          "target": "인증번호",
+          "value": "123456",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "tap",
+          "target": "가입하기",
+          "value": "",
+          "locator": "auto"
+        },
+        {
+          "title": "회원가입",
+          "action": "assert",
+          "target": "가입 완료",
+          "value": "",
+          "locator": "auto"
+        }
+      ],
+      "id": "S10",
+      "origin": "local"
+    }
+  ]
+}
