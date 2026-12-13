@@ -1,0 +1,153 @@
+@font-face {
+  font-family: Pretendard;
+  src: url(/pretendard.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f4f6fb;
+  color: #17213e;
+  font:
+    500 15px/1.4 Pretendard,
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+main {
+  max-width: 440px;
+  min-height: 100vh;
+  padding: 24px 20px;
+  background: #fff;
+  margin: 0 auto;
+}
+h1 {
+  font-size: 26px;
+  margin: 8px 0 15px;
+  letter-spacing: -0.05em;
+}
+header {
+  color: #365dfa;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header b {
+  font-size: 24px;
+  letter-spacing: -1px;
+  color: #17213e;
+  font-weight: 900;
+}
+header span {
+  padding: 5px 9px;
+  background: #edf1ff;
+  border-radius: 7px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 11px;
+  min-width: 0;
+  padding: 12px 7px;
+  letter-spacing: -0.03em;
+}
+button {
+  cursor: pointer;
+  color: #365dfa;
+  font-weight: 650;
+  background: #edf2ff;
+  flex: 1;
+}
+button.selected,
+.primary {
+  background: #365dfa;
+  color: #fff;
+}
+.primary {
+  font-size: 17px;
+  width: 100%;
+  height: 51px;
+  margin-top: 14px;
+}
+input {
+  display: block;
+  background: #f4f6fa;
+  outline-color: #96a9ff;
+  width: 100%;
+  padding: 13px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.85;
+  margin: 10px 0;
+}
+label input {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.row {
+  display: flex;
+  gap: 7px;
+  margin: 10px 0;
+}
+p {
+  margin: 7px 0;
+  color: #505e79;
+}
+.line {
+  margin: 17px 0;
+  padding-top: 8px;
+  border-top: 1px solid #e4e9f3;
+}
+h2 {
+  color: #3156ef;
+  margin: 9px 0;
+  font-size: 22px;
+}
+aside {
+  border-radius: 13px;
+  background: linear-gradient(110deg, #e8efff, #f2f3fe);
+  font-weight: 700;
+  padding: 16px;
+  margin-bottom: 13px;
+  white-space: pre;
+}
+.error {
+  color: #b93249;
+  background: #fff0f0;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.error:empty {
+  display: none;
+}
+small {
+  display: block;
+  color: #74809b;
+  font-size: 13px;
+  margin: 12px 0;
+}
+label.consent {
+  display: flex;
+  gap: 8px;
+  font-size: 16px;
+  align-items: center;
+}
+.consent input {
+  width: 19px;
+  height: 19px;
+  accent-color: #365dfa;
+}
+.success {
+  font-size: 18px;
+  color: #067356;
+  font-weight: 650;
+}

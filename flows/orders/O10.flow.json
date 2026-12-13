@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "name": "O10 · 입력 내용 보존",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "주문하기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "수령인",
+      "value": "QA Kim",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "연락처",
+      "value": "01000000000",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "배송 주소",
+      "value": "Test Road 101",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "매장 수령",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "택배 배송",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "다음 단계",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "배송지 Test Road 101",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "정보 수정",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "assert",
+      "target": "QA Kim",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "assert",
+      "target": "Test Road 101",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "다음 단계",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "주문 확인",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

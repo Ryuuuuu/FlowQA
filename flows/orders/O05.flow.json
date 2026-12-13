@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "name": "O05 · 매장 수령",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "주문하기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "매장 수령",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "수령인",
+      "value": "QA Kim",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "연락처",
+      "value": "01000000000",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "다음 단계",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "픽업 장소 · 연습 매장",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "배송비 0원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "합계 18,900원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "주문 내용 동의",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "가상 결제",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "assert",
+      "target": "매장 수령 예약",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "O08 · 잘못된 쿠폰",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "input",
+      "target": "쿠폰 코드",
+      "value": "INVALID",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "쿠폰 적용",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "유효하지 않은 쿠폰입니다",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 21,900원",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

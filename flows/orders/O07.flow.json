@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "name": "O07 · 쿠폰 할인과 중복 방지",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "수량 늘리기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "input",
+      "target": "쿠폰 코드",
+      "value": "MONO10",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "쿠폰 적용",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "쿠폰 할인 3,780원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 34,020원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "쿠폰 적용",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "이미 적용된 쿠폰입니다",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 34,020원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "쿠폰 해제",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 37,800원",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

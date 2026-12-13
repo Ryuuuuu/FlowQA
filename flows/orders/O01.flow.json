@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "name": "O01 · 배송 주문 완료",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "주문하기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "수령인",
+      "value": "QA Kim",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "연락처",
+      "value": "01000000000",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "배송 주소",
+      "value": "Test Road 101",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "요청 사항",
+      "value": "Door 3",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "다음 단계",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "수령인 QA Kim",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "연락처 01000000000",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "배송지 Test Road 101",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "요청 Door 3",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "assert",
+      "target": "합계 21,900원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "주문 내용 동의",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "가상 결제",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "assert",
+      "target": "가상 주문이 접수됐어요",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "assert",
+      "target": "결제 금액 21,900원",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

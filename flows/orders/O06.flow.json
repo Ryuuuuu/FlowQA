@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "name": "O06 · 수량 한도와 배송비",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "수량 줄이기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "최소 수량은 1개입니다",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 21,900원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "수량 늘리기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "배송비 0원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 37,800원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "수량 늘리기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "수량 늘리기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "최대 수량은 3개입니다",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 56,700원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "수량 줄이기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "수량 줄이기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "배송비 3,000원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 21,900원",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

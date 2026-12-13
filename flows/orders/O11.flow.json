@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "name": "O11 · 동의 누락과 결제 재시도",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "주문하기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "수령인",
+      "value": "QA Kim",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "연락처",
+      "value": "01000000000",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "배송 주소",
+      "value": "Test Road 101",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "다음 단계",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "입력 검증",
+      "action": "tap",
+      "target": "가상 결제",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "결제 결과",
+      "action": "assert",
+      "target": "주문 내용에 동의해 주세요",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "주문 내용 동의",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "거절 모드",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "가상 결제",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "결제 결과",
+      "action": "assert",
+      "target": "가상 결제가 거절됐어요",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "승인 모드",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "가상 결제",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "assert",
+      "target": "주문 내역 1건",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "assert",
+      "target": "결제 금액 21,900원",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

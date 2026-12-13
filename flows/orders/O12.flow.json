@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "name": "O12 · 취소 철회와 환불",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "input",
+      "target": "쿠폰 코드",
+      "value": "MONO10",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "쿠폰 적용",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 20,010원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "주문하기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "수령인",
+      "value": "QA Kim",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "연락처",
+      "value": "01000000000",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "input",
+      "target": "배송 주소",
+      "value": "Test Road 101",
+      "locator": "auto"
+    },
+    {
+      "title": "수령 정보",
+      "action": "tap",
+      "target": "다음 단계",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "입력 검증",
+      "action": "tap",
+      "target": "주문 내용 동의",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 확인",
+      "action": "tap",
+      "target": "가상 결제",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "assert",
+      "target": "결제 금액 20,010원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "tap",
+      "target": "주문 취소",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "취소 확인",
+      "action": "tap",
+      "target": "주문 유지",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "assert",
+      "target": "배송 준비 중",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "주문 완료",
+      "action": "tap",
+      "target": "주문 취소",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "취소 확인",
+      "action": "tap",
+      "target": "취소 확정",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "취소 완료",
+      "action": "assert",
+      "target": "주문이 취소됐어요",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "취소 완료",
+      "action": "assert",
+      "target": "환불 금액 20,010원",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "취소 완료",
+      "action": "assert",
+      "target": "처리 중인 주문 0건",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}

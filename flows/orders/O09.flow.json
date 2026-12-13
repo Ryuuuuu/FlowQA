@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "name": "O09 · 품절 대체와 장바구니 복구",
+  "fixture": "orders",
+  "timeout": 6,
+  "steps": [
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "라일락",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "라일락은 품절입니다",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "미니 스피커   /   네이비   ·   1개",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "크림",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "미니 스피커   /   크림   ·   1개",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "상품 삭제",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "장바구니가 비었습니다",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "tap",
+      "target": "다시 담기",
+      "value": "",
+      "locator": "auto"
+    },
+    {
+      "title": "장바구니",
+      "action": "assert",
+      "target": "합계 21,900원",
+      "value": "",
+      "locator": "auto"
+    }
+  ]
+}
